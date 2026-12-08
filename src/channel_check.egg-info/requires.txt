@@ -1,0 +1,9 @@
+numpy
+pandas
+tabulate
+pyyaml
+pyaedt
+scikit-rf
+
+[dev]
+pytest

@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: channel-check
+Version: 0.1.0
+Summary: Automated Touchstone S-parameter extraction and compliance reporting with PyAEDT
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: tabulate
+Requires-Dist: pyyaml
+Requires-Dist: pyaedt
+Requires-Dist: scikit-rf
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"

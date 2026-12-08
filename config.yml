@@ -1,0 +1,47 @@
+# ==============================================================================
+# channel_check global settings & notes
+# Keep active settings here; use '#' comments for context or future ideas.
+# ==============================================================================
+
+
+
+
+
+# --- Placeholders for future work / commitments ---
+# target_data_rate_gbps: null
+# nyquist_ghz: null
+# notes: "Add board revision or measurement notes here when needed."
+
+
+
+# Global settings and notes for channel_check runs
+globals:
+  # --- Reference & scale defaults ---
+  z0_ohm: 50.0 # Nominal reference impedance (Ohms)
+  floor: 1.0e-12 # Linear floor guard for zero/tiny magnitudes
+  dB_floor: -240.0
+  port_order: null
+  target_freq_hz: 2500000000.0 # 10 GHz
+  report_dir: reports
+# --- Optional frequency window (leave null to use full Touchstone sweep) ---
+  freq_min_hz: null
+  freq_max_hz: null
+
+  # Future / optional notes (ignored unless read by a check):
+  # board_rev: "rev_a"
+  # notes: "Add measurement setup notes here"
+
+
+point_rules:
+  - name: USB3 Insertion Loss at Target Freq
+    metric: sdd21_at_target_db
+    limit: -6.0
+    op: ">="
+    
+band_mask_rules:
+  - name: USB3 Insertion Loss Band Mask
+    curve: sdd21_db
+    f_min_hz: 0
+    f_max_hz: 10000000000
+    limit: -10.0
+    op: ">="
