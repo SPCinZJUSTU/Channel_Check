@@ -37,15 +37,16 @@ def mag_to_db_safe(
     floor: float = 1e-12,
     zero_db: float = -240.0,
 ) -> np.ndarray:
-  """Convert complex linear values to dB at the output boundary."""
+  """Convert complex curve to dB safely without log10(0) warnings."""
   if floor <= 0.0:
-    raise ValueError(f"floor must be positive, got {floor}")
+    raise ValueError("floor must be greater than 0")
 
   mag = np.abs(np.asarray(complex_curve, dtype=np.complex128))
+  # Only compute log10 where magnitude exceeds floor; use zero_db otherwise
   has_signal = mag > float(floor)
   safe_mag = np.where(has_signal, mag, float(floor))
-  db_vals = 20.0 * np.log10(safe_mag)
-  return np.where(has_signal, db_vals, float(zero_db))
+  db_values = 20.0 * np.log10(safe_mag)
+  return np.where(has_signal, db_values, float(zero_db))
 
 def touchstone_pair_to_complex(
     fmt: str,
@@ -83,21 +84,7 @@ def to_linear_magnitude(
     return mag
 
 
-def to_db_safe(
-    complex_curve: np.ndarray,
-    floor: float = 1e-12,
-    zero_db: float = -240.0,
-) -> np.ndarray:
-  """Convert complex curve to dB safely without log10(0) warnings."""
-  if floor <= 0.0:
-    raise ValueError("floor must be greater than 0")
 
-  mag = np.abs(np.asarray(complex_curve, dtype=np.complex128))
-  # Only compute log10 where magnitude exceeds floor; use zero_db otherwise
-  has_signal = mag > float(floor)
-  safe_mag = np.where(has_signal, mag, float(floor))
-  db_values = 20.0 * np.log10(safe_mag)
-  return np.where(has_signal, db_values, float(zero_db))
   
 EXPECTED_DIFF_PORTS = ("P1+", "P1-", "P2+", "P2-")
 

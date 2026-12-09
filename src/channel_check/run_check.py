@@ -15,7 +15,6 @@ from channel_check.compliance import (
 )
 from channel_check.config_loader import load_config
 from channel_check.diff_metrics import (
-    mag_to_db_safe,
     normalize_s_parameters,
     se_to_mixed_mode_4port,
 )

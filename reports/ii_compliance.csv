@@ -1,0 +1,3 @@
+type,check,band_or_freq,measured,limit,margin,status
+point,USB3 Insertion Loss at Target Freq,@ 2.5 GHz,-1.762,>= -6.0,4.238,PASS
+band_mask,USB3 Insertion Loss Band Mask,0.0-10.0 GHz (worst @ 9.547 GHz),-31.427,>= -10.0,-21.427,FAIL
